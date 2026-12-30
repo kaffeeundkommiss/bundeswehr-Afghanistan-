@@ -93,7 +93,7 @@ def svg(inhalt, titel, desc, vb=None, cls=''):
     vb = vb or f'-6 -4 {f(W+12)} {f(H+8)}'
     vx, vy, vw, vh = map(float, vb.split())
     inhalt += '\n' + massstab(vx + 5, vy + vh - 4, 200, EINH_JE_KM, vw * .0155)
-    return (f'<svg class="kartesvg {cls}" viewBox="{vb}" role="img" aria-labelledby="t-{cls} d-{cls}">'
+    return (f'<svg class="kartesvg {cls}" viewBox="{vb}" role="group" aria-labelledby="t-{cls} d-{cls}">'
             f'<title id="t-{cls}">{titel}</title><desc id="d-{cls}">{desc}</desc>\n{inhalt}\n</svg>')
 
 def provinzen(klasse_von, beschriften=None, info=None):
