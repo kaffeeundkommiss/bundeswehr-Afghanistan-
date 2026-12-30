@@ -3,7 +3,7 @@
 //   teilen/<id>.html        kleine Seite mit Open-Graph-Angaben; leitet Besucher zur Stelle in index.html
 //   teilen/bilder/<id>.jpg      Vorschaubild für Linkvorschauen, 1200 × 630
 //   teilen/bilder/<id>-hoch.jpg Bild für eigene Posts, 1080 × 1350
-//   teilen/bilder/start.jpg     Vorschaubild der Startseite
+//   Das Vorschaubild der Startseite (teilen/bilder/start.jpg) baut werkzeuge/vorschau.js.
 //
 // Grafiken und Kennzahlen werden als Bild der Grafik gerendert, Ereignisse als gestaltete Überschrift.
 // Aufruf im Repo-Ordner:  npm install playwright  &&  npx playwright install chromium  &&  node werkzeuge/teilen.js
@@ -179,7 +179,6 @@ function teilseite(e) {
     text: k.getAttribute('data-text') || '',
     art: k.matches('figure') ? 'grafik' : k.matches('.zahl') ? 'zahl' : 'ueberschrift'
   })));
-  eintraege.push({ id: 'start', art: 'start', seite: false });
 
   for (const e of eintraege) {
     for (const f of FORMATE) {
@@ -192,10 +191,4 @@ function teilseite(e) {
     console.log('fertig:', e.id);
   }
   await browser.close();
-  // Vorschaubild der Startseite mit Versionskennung in index.html eintragen
-  const indexPfad = path.join(WURZEL, 'index.html');
-  const html = fs.readFileSync(indexPfad, 'utf8').replace(
-    /(<meta property="og:image" content=")[^"]*(">)/,
-    '$1' + BASIS + 'teilen/bilder/start.jpg?v=' + version('start') + '$2');
-  fs.writeFileSync(indexPfad, html);
 })();
