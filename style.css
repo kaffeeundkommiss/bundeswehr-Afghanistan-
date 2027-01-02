@@ -445,3 +445,8 @@ nav.inhalt a{color:var(--kk-tinte);font-size:15px;font-weight:600;text-decoratio
 .kfsvg.ueb .strname{font-size:28px}
 .kfsvg.ueb .pf text,.kfsvg.ueb .ein text{font-size:28px}
 .kfsvg.ueb .klein,.kfsvg.ueb .ausschnitt text{font-size:26px}
+.kf-zz{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.02em;padding:0 5px;border-radius:3px;border:1px solid var(--hinweis);color:var(--hinweis);vertical-align:1px;white-space:nowrap}
+.kf-strittig-liste{padding-left:1.3em}
+.kf-strittig-liste>li{margin:0 0 14px}
+.kf-strittig-liste h3{margin:0 0 4px;font-size:1em}
+.kf-strittig-liste p{margin:0 0 4px}
