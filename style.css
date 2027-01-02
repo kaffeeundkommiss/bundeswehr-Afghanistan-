@@ -341,3 +341,112 @@ nav.inhalt .inhalt-titel{margin:0 0 8px;font:600 15px/1.2 var(--kk-titel);letter
 nav.inhalt ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 nav.inhalt a{color:var(--kk-tinte);font-size:15px;font-weight:600;text-decoration-color:var(--kk-akzent);text-underline-offset:3px}
 @media (max-width:640px){.inhalt-gruppen{grid-template-columns:1fr 1fr}}
+
+/* Karfreitagsgefecht (karfreitag.html, werkzeuge/karfreitag.py, karfreitag.js) */
+:root{--kf-de:#1F5E9C;--kf-feind:#B3261E;--kf-str:#D8C06A;--kf-fluss:#5BB7D6;--kf-dorf:#C9C2B3;--kf-grund:#F4ECDA}
+@media (prefers-color-scheme: dark){:root{--kf-de:#6FA8E0;--kf-feind:#F07A6E;--kf-str:#8C7A3C;--kf-fluss:#3B7F99;--kf-dorf:#4A453A;--kf-grund:#2B2820}}
+:root[data-theme="dark"]{--kf-de:#6FA8E0;--kf-feind:#F07A6E;--kf-str:#8C7A3C;--kf-fluss:#3B7F99;--kf-dorf:#4A453A;--kf-grund:#2B2820}
+.kk-ablauf{margin:4px 0 12px}
+.kk-ablauf[hidden]{display:none}
+.kk-schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+.kk-schritte button{display:block;text-align:left;padding:8px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:600 14px/1.2 var(--body)}
+.kk-schritte button .d{display:block;font:500 12px/1.2 var(--mono);color:var(--mute);margin-bottom:3px}
+.kk-schritte button[aria-pressed="true"]{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-ink)}
+.kk-schritte button[aria-pressed="true"] .d{color:var(--akzent-ink)}
+.kk-schritte button:focus-visible,.kk-play:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.kk-abspiel{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:8px 0 0 !important;font-size:14px;color:var(--mute)}
+.kk-play{padding:6px 14px;border:1px solid var(--akzent);background:var(--paper);color:var(--ink);font:600 14px/1.2 var(--body);cursor:pointer}
+.kk-play[aria-pressed="true"]{background:var(--akzent);color:var(--akzent-ink)}
+.kf-karten{display:grid;grid-template-columns:2fr 3fr;gap:12px;align-items:start}
+.kf-fig{margin:0}
+.kf-titel{font:700 14px/1.2 var(--titel);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px;color:var(--mute)}
+.kfsvg{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.kfsvg .grund{fill:var(--kf-grund)}
+.kfsvg .stadt,.kfsvg .dorf{fill:var(--kf-dorf)}
+.kfsvg .fluss{fill:none;stroke:var(--kf-fluss);stroke-width:5;stroke-linejoin:round}
+.kfsvg .str{fill:none;stroke:var(--kf-str);stroke-width:7;stroke-linejoin:round}
+.kfsvg .str.haupt{stroke:#D9736B;stroke-width:8}
+.kfsvg .str.neben,.kfsvg .weg{fill:none;stroke:var(--mute);stroke-width:2.5;stroke-linejoin:round}
+.kfsvg text{font-family:var(--body);font-size:26px;fill:var(--ink);paint-order:stroke;stroke:var(--kf-grund);stroke-width:4px;stroke-linejoin:round}
+.kfsvg .strname,.kfsvg .wegname{font-size:23px;fill:#6A3FA0;font-weight:600}
+.kfsvg .flussname{font-size:22px;fill:#2C7F9C;font-style:italic}
+.kfsvg .stadtname{font-size:38px;font-weight:700;font-style:italic}
+.kfsvg .ortname{font-size:28px;font-style:italic}
+.kfsvg .ortname.gross{font-size:28px;font-weight:700}
+.kfsvg .gelaende{font-size:24px;fill:var(--mute)}
+.kfsvg .klein{font-size:22px}
+.kfsvg .lager{fill:#E8B877;stroke:#B07B3A;stroke-width:1.5}
+.kfsvg .piste{stroke:#E8B877;stroke-width:9}
+.kfsvg .phq{fill:#E8B877;stroke:#B07B3A;stroke-width:1.5}
+.kfsvg .hoehe path{fill:var(--ink)}
+.kfsvg .ausschnitt rect{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:8 6}
+.kfsvg .ausschnitt text{font-size:20px;fill:var(--mute)}
+.kfsvg .massstab rect{fill:var(--kf-grund);stroke:var(--ink);stroke-width:1.5}
+.kfsvg .massstab rect.b{fill:var(--ink)}
+.kfsvg .massstab text{font-size:20px}
+.kfsvg .nord path{fill:var(--ink)}
+.kfsvg .pf .linie{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.kfsvg .pf .halo{fill:none;stroke:var(--kf-grund);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.kfsvg .pf.de .linie{stroke:var(--kf-de)}
+.kfsvg .pf.de .spitze{fill:var(--kf-de)}
+.kfsvg .pf.golf .linie,.kfsvg .pf.rueck .linie{stroke-dasharray:.012 .012}
+.kfsvg .pf.feind .linie{stroke:var(--kf-feind)}
+.kfsvg .pf.feind .spitze{fill:var(--kf-feind)}
+.kfsvg .pf text{font-size:23px;fill:var(--kf-de);font-weight:600}
+.kfsvg .pf.feind text{fill:var(--kf-feind)}
+.kfsvg .ein rect{fill:var(--kf-grund);stroke:var(--kf-de);stroke-width:2.5}
+.kfsvg .ein path{stroke:var(--kf-de);stroke-width:1.5}
+.kfsvg .ein text{font-size:22px;font-weight:700;fill:var(--kf-de)}
+.kfsvg .fz rect,.kfsvg .fz circle{fill:var(--kf-de)}
+.kfsvg .fz.dingo rect,.kfsvg .fz.dingo circle{fill:#555}
+.kfsvg .knall path{fill:#F2A23A;stroke:var(--kf-feind);stroke-width:2}
+.kfsvg .kreuz path{fill:none;stroke:var(--kf-de);stroke-width:4}
+.kfsvg .kreuz path.halo{stroke:var(--kf-grund);stroke-width:9}
+.kfsvg .verw circle{fill:var(--kf-feind)}
+.kfsvg .verw path{stroke:#fff;stroke-width:2.5}
+.kfsvg .lz circle{fill:var(--kf-grund);stroke:var(--kf-de);stroke-width:2.5}
+.kfsvg .lz text{font-size:17px;font-weight:700;fill:var(--kf-de)}
+.kfsvg .lab{font-size:22px;fill:var(--kf-de);font-weight:600}
+.kfsvg .lab.hinweis{fill:var(--ink);font-weight:500;font-size:22px}
+.kfsvg [tabindex]:focus-visible{outline:none}
+.kfsvg [tabindex]:focus-visible rect,.kfsvg [tabindex]:focus-visible circle{stroke:var(--link);stroke-width:4}
+.mit-ablauf .kfsvg [data-s]:not(.an){display:none}
+.mit-ablauf .kfsvg .pf.an .linie{stroke-dashoffset:1;animation:kf-zeichnen 1.6s ease-out forwards}
+.mit-ablauf .kfsvg .pf.de:not(.golf):not(.rueck).an .linie,.mit-ablauf .kfsvg .pf.feind.an .linie{stroke-dasharray:1}
+.mit-ablauf .kfsvg .pf.an .spitze,.mit-ablauf .kfsvg .pf.an text{opacity:0;animation:kf-ein .4s 1.2s ease-out forwards}
+.mit-ablauf .kfsvg .kreuz.an,.mit-ablauf .kfsvg .knall.an,.mit-ablauf .kfsvg .verw.an{animation:kf-ein .6s ease-out}
+@keyframes kf-zeichnen{to{stroke-dashoffset:0}}
+@keyframes kf-ein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.mit-ablauf .kfsvg .pf.an .linie,.mit-ablauf .kfsvg .pf.an .spitze,.mit-ablauf .kfsvg .pf.an text,.mit-ablauf .kfsvg .an{animation:none;stroke-dashoffset:0;opacity:1}}
+.kf-legende .sym{display:inline-block;width:22px;text-align:center;font-weight:700;flex:none}
+.kf-legende .s-de{height:4px;background:var(--kf-de)}
+.kf-legende .s-feind{height:4px;background:var(--kf-feind)}
+.kf-legende .s-kreuz,.kf-legende .s-lz{color:var(--kf-de)}
+.kf-legende .s-verw{color:#fff;background:var(--kf-feind);border-radius:50%;width:18px;height:18px;line-height:18px}
+.kf-schrittliste{margin:12px 0 10px;padding-left:22px;max-width:72ch}
+.kf-schrittliste li{margin:0 0 8px}
+.mit-ablauf .kf-schrittliste{list-style:none;padding-left:0}
+.kf-diagramm{margin:0 0 14px}
+.kf-diag{display:block;width:100%;max-width:600px;height:auto}
+.kf-diag text{font-family:var(--body);font-size:15px;fill:var(--ink)}
+.kf-diag .wert{font-weight:700}
+.kf-diag .gef,.kf-diagramm .s-gef{fill:var(--ink);background:var(--ink)}
+.kf-diag .verw,.kf-diagramm .s-verw2{fill:var(--hellbraun);background:var(--hellbraun)}
+.kf-diagramm .sym{display:inline-block;width:14px;height:10px;vertical-align:middle}
+.kf-diagramm figcaption{font-size:14px;color:var(--mute);max-width:72ch}
+.kf-zeitband{position:relative;height:64px;margin:6px 0 8px;background:var(--bg);border:1px solid var(--line)}
+.kf-zeitband .zb{position:absolute;top:6px;bottom:6px;left:calc(var(--von)/15*100%);width:calc((var(--bis) - var(--von))/15*100%);background:var(--akzent);color:var(--akzent-ink);padding:6px 8px;box-sizing:border-box;overflow:hidden;font-size:14px;line-height:1.25}
+.kf-zeitband .zb.b2{background:var(--braun)}
+.kf-zeitband .zb b,.kf-zeitband .zb span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.block h3{font:700 18px/1.2 var(--titel);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+.quellenliste{list-style:none;padding:0;margin:0}
+@media (max-width:760px){.kf-karten{grid-template-columns:1fr}.kk-schritte{grid-template-columns:1fr 1fr}}
+.kfsvg.ueb text{font-size:32px}
+.kfsvg.ueb .strname{font-size:28px}
+.kfsvg.ueb .pf text,.kfsvg.ueb .ein text{font-size:28px}
+.kfsvg.ueb .klein,.kfsvg.ueb .ausschnitt text{font-size:26px}
+.kf-zz{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.02em;padding:0 5px;border-radius:3px;border:1px solid var(--hinweis);color:var(--hinweis);vertical-align:1px;white-space:nowrap}
+.kf-strittig-liste{padding-left:1.3em}
+.kf-strittig-liste>li{margin:0 0 14px}
+.kf-strittig-liste h3{margin:0 0 4px;font-size:1em}
+.kf-strittig-liste p{margin:0 0 4px}
